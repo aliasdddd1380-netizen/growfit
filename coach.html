@@ -98,6 +98,13 @@ textarea{resize:vertical}
 .mealck .ck{flex:none;width:40px;height:40px;font-size:18px}
 .note{background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.4);color:var(--amb);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
 .hero{text-align:center;padding:44px 20px 10px;position:relative}
+/* Coach authentication: stable centered layout on iOS Safari */
+.auth-screen{min-height:100vh;min-height:100svh;min-height:-webkit-fill-available;max-width:480px;width:100%;margin:0 auto;padding:24px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;}
+.auth-screen .hero{padding:12px 8px 8px;}
+.auth-screen .hero p{margin-bottom:18px;}
+.auth-screen .pad{width:100%;padding:8px 0;}
+@supports(min-height:100dvh){.auth-screen{min-height:100dvh;}}
+
 .hero:before{content:'';position:absolute;left:0;right:0;top:-30px;height:280px;background:radial-gradient(closest-side,rgba(198,244,50,.28),transparent);z-index:-1}
 .hero svg{width:116px;height:116px}
 .hero h1{font-size:38px;margin-top:14px;letter-spacing:.5px}
@@ -770,8 +777,6 @@ body{background:radial-gradient(58vmax 38vmax at 100% 0%,rgba(198,244,50,.05),tr
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="sp-streak"></div><div class="sp-logo"><svg viewBox="140 515 790 915" width="124" height="144"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6F432"/><stop offset="1" stop-color="#C6F432"/></linearGradient></defs><path fill="url(#spg)" fill-rule="evenodd" d="M535 523L925 742V1200L535 1421L146 1200V742Z M535 615L226 790V1155L535 1330L846 1155V790Z M788 815L535 668L277 805V1140L535 1273L748 1150V930L600 1005L670 1043V1105L535 1183L358 1085V862L535 762L708 858Z"/></svg></div><div class="sp-word">GrowFit</div><div class="sp-sub">گروفیت</div></div>
-<script>(function(){var s=document.getElementById("splash");if(!s)return;var r=function(){if(s.parentNode)s.parentNode.removeChild(s)};s.addEventListener("click",r);setTimeout(r,2700)})();</script>
 <div id="app"></div>
 <div id="timerpill"></div>
 <div id="toast"></div>
@@ -2927,8 +2932,8 @@ function roleView(){
 }
 function lockView(){
  const has=!!DB.pin;
- return `<div class="hero">${PLATE}<h1>${has?'ورود مربی':'ساخت رمز مربی'}</h1><p>${has?'رمز را وارد کن':'یک رمز ۴ تا ۸ رقمی بساز. بدون آن وارد بخش مربی نمی‌شوند.'}</p></div>
- <div class="pad"><input id="pin" type="password" inputmode="numeric" maxlength="8" data-n="1" placeholder="رمز" autocomplete="off">${has?'':'<div style="height:10px"></div><input id="pin2" type="password" inputmode="numeric" maxlength="8" data-n="1" placeholder="تکرار رمز" autocomplete="off">'}<div style="height:14px"></div><button class="btn pri" onclick="A.unlock()">${has?'ورود':'ذخیره و ورود'}</button><button class="btn" onclick="A.leave()">بازگشت</button>${has?'<p class="mut sm" style="text-align:center">رمز یادت نیست؟ فایل پشتیبان را بازیابی کن؛ رمز قبلی برمی‌گردد.</p><button class="btn sm" style="display:block;margin:8px auto" onclick="pickFile()">بازیابی از فایل پشتیبان</button>':''}</div>`;
+ return `<main class="auth-screen"><div class="hero">${PLATE}<h1>${has?'ورود مربی':'ساخت رمز مربی'}</h1><p>${has?'رمز را وارد کن':'یک رمز ۴ تا ۸ رقمی بساز. بدون آن وارد بخش مربی نمی‌شوند.'}</p></div>
+ <div class="pad"><input id="pin" type="password" inputmode="numeric" maxlength="8" data-n="1" placeholder="رمز" autocomplete="off">${has?'':'<div style="height:10px"></div><input id="pin2" type="password" inputmode="numeric" maxlength="8" data-n="1" placeholder="تکرار رمز" autocomplete="off">'}<div style="height:14px"></div><button class="btn pri" onclick="A.unlock()">${has?'ورود':'ذخیره و ورود'}</button><button class="btn" onclick="A.leave()">بازگشت</button>${has?'<p class="mut sm" style="text-align:center">رمز یادت نیست؟ فایل پشتیبان را بازیابی کن؛ رمز قبلی برمی‌گردد.</p><button class="btn sm" style="display:block;margin:8px auto" onclick="pickFile()">بازیابی از فایل پشتیبان</button>':''}</div></main>`;
 }
 function settingsView(){
  const coach=DB.role==='coach';
