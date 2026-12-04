@@ -777,7 +777,7 @@ body{background:radial-gradient(58vmax 38vmax at 100% 0%,rgba(198,244,50,.05),tr
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><div id="gf-boot-fallback" role="status" style="max-width:480px;margin:12vh auto 0;padding:28px 20px;text-align:center;color:#f4f4f5;background:#171717;border:1px solid #333;border-radius:18px;font:15px/1.9 Vazirmatn,Segoe UI,Tahoma,sans-serif"><div style="font-size:24px;margin-bottom:10px">GrowFit</div><strong>در حال بارگذاری بخش مربی…</strong><p style="color:#aaa;margin-top:8px">اگر این پیام باقی ماند، اجرای برنامه در مرورگر با خطا روبه‌رو شده است.</p><a href="./index.html" style="display:inline-block;margin-top:16px;color:#C6F432">بازگشت به صفحه اصلی</a></div></div>
 <div id="timerpill"></div>
 <div id="toast"></div>
 <div id="printroot"></div>
@@ -786,6 +786,23 @@ body{background:radial-gradient(58vmax 38vmax at 100% 0%,rgba(198,244,50,.05),tr
 <script>
 
 'use strict';
+/* Early startup diagnostics: keep the coach page informative if Safari stops the app. */
+(function(){
+ function showBootError(message,where){
+  var app=document.getElementById('app');
+  if(!app)return;
+  var box=document.createElement('div');
+  box.setAttribute('role','alert');
+  box.style.cssText='max-width:480px;margin:10vh auto 0;padding:24px 18px;text-align:center;color:#f4f4f5;background:#241818;border:1px solid #704040;border-radius:16px;font:14px/2 system-ui,sans-serif;direction:rtl;overflow-wrap:anywhere';
+  var title=document.createElement('strong');title.textContent='خطا در اجرای صفحه مربی';
+  var detail=document.createElement('p');detail.style.cssText='color:#ffd0d0;margin:10px 0';detail.textContent=String(message||'خطای نامشخص').slice(0,500)+(where?' — '+where:'');
+  var link=document.createElement('a');link.href='./index.html';link.textContent='بازگشت به صفحه اصلی';link.style.color='#C6F432';
+  box.appendChild(title);box.appendChild(detail);box.appendChild(link);app.replaceChildren(box);
+ }
+ window.addEventListener('error',function(e){showBootError(e&&e.message,e&&e.lineno?'خط '+e.lineno:'')});
+ window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;showBootError(r&&r.message?r.message:String(r||'Promise rejection'))});
+ window.__gfShowBootError=showBootError;
+})();
 /* QR encoder: (c) 2009 Kazuhiko Arase, MIT license, http://www.d-project.com/ */
 var GFQR=(function(){var __m={};function __r(n){return __m[n.replace("./","")]}
 (function(){var module={exports:{}};var exports=module.exports;
