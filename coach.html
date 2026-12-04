@@ -797,7 +797,7 @@ body{background:radial-gradient(58vmax 38vmax at 100% 0%,rgba(198,244,50,.05),tr
   var title=document.createElement('strong');title.textContent='خطا در اجرای صفحه مربی';
   var detail=document.createElement('p');detail.style.cssText='color:#ffd0d0;margin:10px 0';detail.textContent=String(message||'خطای نامشخص').slice(0,500)+(where?' — '+where:'');
   var link=document.createElement('a');link.href='./index.html';link.textContent='بازگشت به صفحه اصلی';link.style.color='#C6F432';
-  box.appendChild(title);box.appendChild(detail);box.appendChild(link);app.replaceChildren(box);
+  box.appendChild(title);box.appendChild(detail);box.appendChild(link);app.innerHTML='';app.appendChild(box);
  }
  window.addEventListener('error',function(e){showBootError(e&&e.message,e&&e.lineno?'خط '+e.lineno:'')});
  window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;showBootError(r&&r.message?r.message:String(r||'Promise rejection'))});
