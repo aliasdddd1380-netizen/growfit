@@ -108,6 +108,12 @@ a:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
   </div>
 </main>
 
+<nav id="ios-fallback" aria-label="GrowFit quick access" style="position:fixed!important;z-index:2147483647!important;left:0!important;right:0!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important;padding:12px!important;pointer-events:auto!important">
+  <a href="coach.html" style="display:flex!important;align-items:center!important;justify-content:center!important;width:min(86vw,360px)!important;min-height:54px!important;border-radius:999px!important;background:#C6F432!important;color:#0a0a0a!important;font:700 16px/1.4 sans-serif!important;text-decoration:none!important">ورود مربی</a>
+  <a href="student.html" style="display:flex!important;align-items:center!important;justify-content:center!important;width:min(86vw,360px)!important;min-height:48px!important;border:1px solid #666!important;border-radius:999px!important;background:#1a1a1a!important;color:#fff!important;font:600 14px/1.4 sans-serif!important;text-decoration:none!important">ورود شاگرد</a>
+</nav>
+
+
 <script>
 // Start page of GrowFit. The main button opens the app (role chooser: coach / student).
 const ENTER_URL = "coach.html";
@@ -196,6 +202,7 @@ function frame(rt){
 }
 function finish(){
   stage.classList.remove('animating');
+  const fallback=document.getElementById('ios-fallback'); if(fallback) fallback.style.display='none';
   done=true; cancelAnimationFrame(raf);
   frame(END);
   ring.style.opacity=0; lines.forEach(L=>L.el.style.opacity=0);
