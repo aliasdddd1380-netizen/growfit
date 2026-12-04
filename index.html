@@ -30,10 +30,12 @@ html,body{height:100%;margin:0;background:#0D0D0D;overflow:hidden;font-family:va
 #ring,#burst{display:none}
 #burst{position:absolute;width:calc(var(--W)*.9);aspect-ratio:1;left:calc(var(--W)*-.45);top:calc(var(--W)*-.45);overflow:visible}
 #burst line{stroke:#FFFFFF;stroke-width:1.6;stroke-linecap:round;opacity:0}
-#reveal{position:absolute;inset:0;pointer-events:none;will-change:transform,filter}
+#reveal{position:absolute;inset:0;opacity:1;pointer-events:none;will-change:transform,filter}
 #logo{position:absolute;display:block;width:var(--W);height:var(--W);left:calc(var(--W)*-.518);top:calc(var(--W)*-.472);max-width:none;user-select:none;-webkit-user-drag:none}
 #band,#flash{mix-blend-mode:screen}
-#cta{position:absolute;left:0;right:0;bottom:calc(6vh + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+#cta{position:absolute;left:0;right:0;bottom:calc(6vh + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease;pointer-events:auto}
+#stage.animating #cta{opacity:0;transform:translateY(14px);pointer-events:none}
+#stage.animating #cta.show{opacity:1;transform:none;pointer-events:auto}
 #cta.show{opacity:1;transform:none;pointer-events:auto}
 #enter{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(86vw,360px);height:56px;padding:0 8px;border:0;border-radius:999px;background:var(--cta);color:var(--ink);font:800 17px/1 var(--font);cursor:pointer;transition:transform .2s ease}
 #enter:active{transform:scale(.97)}
@@ -194,6 +196,7 @@ function frame(rt){
   skip.classList.toggle('on', t>.4&&t<5.8);
 }
 function finish(){
+  stage.classList.remove('animating');
   done=true; cancelAnimationFrame(raf);
   frame(END);
   ring.style.opacity=0; lines.forEach(L=>L.el.style.opacity=0);
@@ -202,7 +205,7 @@ function finish(){
   stage.classList.add('idle');
 }
 function play(){
-  cancelAnimationFrame(raf); done=false; cta.classList.remove('show'); stage.classList.remove('idle');
+  cancelAnimationFrame(raf); done=false; stage.classList.add('animating'); reveal.style.opacity=0; cta.classList.remove('show'); stage.classList.remove('idle');
   t0=performance.now();
   const loop=now=>{ const t=(now-t0)/1000; if(t>=END){finish();return} frame(t); raf=requestAnimationFrame(loop); };
   raf=requestAnimationFrame(loop);
