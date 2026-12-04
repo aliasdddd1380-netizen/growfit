@@ -2752,7 +2752,7 @@ function load(){
 let DB=load();
 function normDB(){DB.student.trial=DB.student.trial||{};DB.student.bodyHist=Array.isArray(DB.student.bodyHist)?DB.student.bodyHist:[];DB.student.formLink=cleanUrl(DB.student.formLink);DB.formCfg=DB.formCfg&&typeof DB.formCfg==='object'?DB.formCfg:{};DB.clients=Array.isArray(DB.clients)?DB.clients:[];normBiz();normTrainX();normSportCfg();normLive();reCleanForms()}
 normDietObj(DB.student.diet);DB.clients.forEach(c=>normDietObj(c.diet));
-if(BUILD==='student'){DB.role='student';DB.clients=[];DB.pin=null}else{DB.role=null}
+if(BUILD==='student'){DB.role='student';DB.clients=[];DB.pin=null}else{DB.role=/\/coach\.html$/i.test(location.pathname)?'coach':null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('ذخیره نشد؛ حافظه مرورگر پر یا بسته است')}}
 const UI={unlocked:false,fails:0,lockUntil:0,screen:null,cid:null,ctab:'profile',w:0,d:0,sTab:'home',meSub:'body',date:iso(),aw:0,aex:''};
 const C=()=>UI.cvc?UI.cvc():DB.clients.find(c=>c.id===UI.cid);
